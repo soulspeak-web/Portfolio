@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* ---------- СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* убирает стандартные отступы браузера, чтобы размеры блоков считались вместе с внутренними отступами и рамками.*/
+
+html {
+    scroll-behavior: smooth; /* плавная прокрутка при переходе по якорным ссылкам*/
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--bg-odd);
+    color: var(--color-dark);
+    line-height: 1.6; /* Оптимальная читаемость текста */
+    font-size: 1.8rem;
+}
+
+/* ---------- КОНТЕЙНЕР ДЛЯ ЦЕНТРИРОВАНИЯ КОНТЕНТА ---------- */
+.container {
+    max-width: 144rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 3rem; /* Внутренние отступы по бокам — 30px */
+    padding-right: 3rem;
+}
+
+/* ---------- СЕКЦИИ ---------- */
+section {
+    padding-top: 12rem;
+    padding-bottom: 12rem;
+}
+
+/* ---------- ЗАГОЛОВКИ ---------- */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2; /* Более плотный интерлиньяж для компактности */
+}
+
+/* ---------- ССЫЛКИ ---------- */
+a {
+    text-decoration: none; /* Убираем подчёркивание у ссылок */
+    color: inherit; /* Наследует цвет текста от родителя */
+}
+
+/* ---------- СПИСКИ ---------- */
+ul {
+    list-style: none; /* Убираем стандартные маркеры списка */
+}
+
+/* ---------- ИЗОБРАЖЕНИЯ ---------- */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Убираем лишние отступы под картинками */
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    body {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+}

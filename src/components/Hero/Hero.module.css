@@ -1,0 +1,187 @@
+/* ------------------------------------------------------- БЛОК ГЛАВНАЯ ----------------------------------------------------- */
+.hero-section {
+    background-color: var(--hero-bg);
+}
+
+.hero-section__container {
+    display: flex;
+    align-items: center; /* Центрирует элементы по вертикали */
+    justify-content: space-between; /* Разносим контент и визуальный элемент по сторонам */
+    gap: 4rem;
+}
+
+.hero-section__content {
+    flex: 1; /* Контент занимает все доступное пространство */
+    max-width: 66.5rem;
+}
+
+.hero-section__title {
+    font-size: 6.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+}
+
+.hero-section__subtitle {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 6.8rem;
+}
+
+.hero-section__actions {
+    display: flex; /* Размещает кнопки в одну строку */
+    gap: 4.1rem;
+}
+
+.hero-section__perks-card-wrapper {
+    position: relative; /* Для позиционирования декоративного блока через ::before */
+    flex-shrink: 0; /* Предотвращает сжатие карточки при уменьшении экрана */
+    width: 66.2rem;
+    height: 37.2rem;
+}
+
+.hero-section__perks-card-wrapper::before {
+    content: ''; /* Создаем декоративный фоновый слой */
+    position: absolute; /* Абсолютное позиционирование относительно контейнера */
+    width: 63.3rem;
+    height: 30.8rem;
+    background-color: var(--hero-perks-card-wrapper-before);
+    border-radius: 3rem;
+    top: 51%;
+    left: 51%;
+    transform: translate(-50%, -50%) rotate(6deg); /* Смещение в центр и наклон */
+}
+
+.hero-section__perks-card {
+    position: relative;
+    background-color: var(--hero-perks-card);
+    border-radius: 3rem;
+    box-shadow: 1rem 1rem 2rem 0rem rgba(0, 0, 0, 0.15);
+    padding: 4rem 6rem;
+    width: 58.4rem;
+    margin: 4.4rem 0 0 4.4rem;
+}
+
+.hero-section__perks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.6rem;
+}
+
+.hero-section__perks-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.hero-section__perks-list .icon-wrapper {
+    width: 5.2rem;
+    height: 5.2rem;
+    background-color: var(--hero-icon-wrapper);
+    border-radius: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.hero-span {
+    color: var(--color-text);
+}
+
+@media (max-width: 1440px) {
+    .hero-section__container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6rem;
+    }
+
+    .hero-section__content {
+        max-width: 66.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .hero-section__title {
+        font-size: 6rem;
+    }
+
+    .hero-section__subtitle {
+        font-size: 1.8rem;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .hero-section__title {
+        font-size: 4rem;
+        margin-bottom: 2.4rem;
+    }
+
+    .hero-section__subtitle {
+        font-size: 1.8rem;
+        margin-bottom: 4rem;
+    }
+
+    .hero-section__actions {
+        flex-direction: column;
+        gap: 1.6rem;
+        align-items: center;
+    }
+
+    .hero-section__perks-card-wrapper {
+        width: 44.8rem;
+        height: 28.8rem;
+        margin-bottom: 6rem;
+    }
+
+    .hero-section__perks-card-wrapper::before {
+        width: 39rem;
+        top: 60%;
+    }
+
+    .hero-section__perks-card {
+        width: 39rem;
+        padding: 3rem 3rem;
+        margin: 3.2rem auto 0 auto;
+        height: 28rem;
+    }
+
+    .hero-section__perks-card h3 {
+        font-size: 2.2rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .hero-section__perks-card p {
+        font-size: 1.6rem;
+        line-height: 1.5;
+    }
+
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .hero-section__title {
+        font-size: 3.2rem;
+        margin-bottom: 1.6rem;
+    }
+
+    .hero-section__subtitle {
+        font-size: 1.6rem;
+        margin-bottom: 2.4rem;
+    }
+
+    .hero-section__actions {
+        gap: 1.2rem;
+    }
+}

@@ -1,0 +1,66 @@
+/* ---------- СТИЛИЗАЦИЯ КНОПОК ---------- */
+.btn {
+    display: inline-flex;
+    justify-content: center; /* Центрируем текст или иконку по горизонтали */
+    align-items: center; /* Центрируем содержимое по вертикали */
+    padding: 1.6rem 4rem; /* Внутренние отступы: 16px сверху/снизу, 40px слева/справа */
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Плавный переход для всех свойств при наведении */
+    border: none;
+    text-align: center;
+}
+
+/* ---------- ОСНОВНАЯ КНОПКА ---------- */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    opacity: 0.8; /* При наведении кнопка немного темнеет (через прозрачность) */
+}
+
+.btn-primary:active {
+    background-color: var(--color-primary-dark);
+    transform: scale(0.95);
+}
+
+.btn:focus-visible {
+    outline: 0.2rem solid var(--color-primary); /* Подсвечиваем кнопку розовой обводкой при фокусе клавиатурой на TAB */
+    outline-offset: 0.2rem;
+}
+
+/* ---------- ВТОРИЧНАЯ КНОПКА ---------- */
+.btn-secondary {
+    background-color: transparent; /* Прозрачный фон */
+    color: var(--btn-secondary);
+    border: 0.2rem solid var(--btn-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--btn-secondary-hover-bg);
+    color: var(--btn-secondary-hover-color);
+}
+
+.btn-secondary:active {
+    background-color: var(--btn-secondary-active);
+    transform: scale(0.95);
+}
+
+/* ---------- ИКОНКИ ВНУТРИ КНОПОК ---------- */
+.btn-secondary:hover img,
+.btn-secondary:active img {
+    filter: invert(1);
+    transition: filter 0.3s ease;
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .btn {
+        font-size: 1.6rem;
+        padding: 1.4rem 3rem;
+    }
+}

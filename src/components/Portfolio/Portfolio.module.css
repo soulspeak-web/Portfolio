@@ -1,0 +1,99 @@
+/* ------------------------------------------------------- БЛОК РАБОТЫ ----------------------------------------------------- */
+.portfolio-section {
+    background-color: var(--bg-even);
+    color: var(--color-text);
+}
+.portfolio-section__header {
+    text-align: center; /* Центрируем заголовок и подзаголовок секции */
+    margin-bottom: 6rem;
+}
+.portfolio-section__title {
+    font-size: 4.8rem;
+    font-weight: 700;
+    margin-bottom: 3.2rem;
+}
+.portfolio-section__subtitle {
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+nav.portfolio-section__filters {
+    display: flex; /* Горизонтальное расположение кнопок фильтров*/
+    justify-content: center;
+    flex-wrap: wrap; /* Разрешаем перенос кнопок на новую строку */
+    gap: 2.4rem;
+    margin-bottom: 5.2rem; /* Отступ под фильтрами — 52px */
+}
+.filter-btn {
+    padding: 1.6rem 4rem; /* Внутренние отступы: 16px сверху/снизу, 40px по бокам */
+    border-radius: 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease; /* Плавные переходы при наведении */
+    background-color: var(--portfolio-filter-btn-bg);
+    color: var(--portfolio-filter-btn-text);
+}
+.filter-btn:focus-visible {
+    outline: 0.2rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+}
+.filter-btn.active {
+    border: 0.2rem solid var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--portfolio-filter-btn-active-bg);
+}
+.filter-btn.active:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.filter-btn:not(.active):hover {
+    background-color: var(--portfolio-filter-btn-not-active-hover-bg);
+}
+.btn.disabled {
+    pointer-events: none; /* чтобы кнопка не нажималась */
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.portfolio-section__grid {
+    display: grid; /* Сетка для карточек проектов */
+    grid-template-columns: repeat(auto-fit, minmax(38rem, 1fr)); /* Автоматическая адаптация карточек (min 380px) */
+    gap: 6rem 3.5rem;
+    justify-content: center;   /* Центрируем карточку, если она одна */
+    justify-items: center;
+}
+/* Если в сетке только одна карточка — убираем min-height, чтобы короткий заголовок
+   не создавал большой пустой отступ под собой. */
+.portfolio-section__grid > *:only-child .project-card__content h3,
+.portfolio-section__grid > *:only-child .project-card__content p,
+.portfolio-section__grid.single-project .project-card__content h3,
+.portfolio-section__grid.single-project .project-card__content p {
+    min-height: auto;
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .project-card__content {
+        padding: 3.2rem;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .portfolio-section__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3.2rem;
+        width: 100%;
+    }
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .portfolio-section__filters {
+        gap: 1.2rem;
+        margin-bottom: 3.2rem;
+    }
+    .filter-btn {
+        padding: 1.2rem 2rem;
+        font-size: 1.4rem;
+    }
+}

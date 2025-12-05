@@ -1,0 +1,77 @@
+.contact-section__form-wrapper { /* Правая часть — форма */
+    background-color: var(--contacts-form-wrapper);
+    border-radius: 4rem;
+    padding: 4.8rem 4rem;
+}
+.contact-section__form-wrapper h3 {
+    font-size: 3.2rem;
+    font-weight: 600;
+    margin-bottom: 3.2rem;
+}
+.form-group { /* Группа элементов формы */
+    margin-bottom: 2.4rem;
+}
+.form-group label { /* Метка поля формы */
+    display: block; /* Отображение как блочного элемента */
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.form-group input, .form-group textarea { /* Поля ввода */
+    width: 100%; /* Растягиваются на всю ширину */
+    padding: 2rem 1.4rem; /* Внутренние отступы — 20px по вертикали и 14px по горизонтали */
+    border: 0.1rem solid var(--color-light-gray);
+    border-radius: 1rem;
+    font-family: var(--font-family-main);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--contacts-form-group-color);
+    background-color: var(--contacts-form-group-bg);
+}
+.form-group input::placeholder, .form-group textarea::placeholder {
+    color: var(--color-light-gray);
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: 0.2rem solid var(--color-primary);
+    border-color: var(--color-primary);
+}
+.form-group textarea {  /* Поле для текста */
+    resize: vertical; /* Разрешаем только вертикальное изменение размера */
+}
+.contact-section__form-wrapper .btn { /* Кнопка отправки формы */
+    width: auto; /* Ширина по содержимому */
+    margin-top: 1.6rem;
+    padding: 2rem 3rem
+}
+.form-group input:required:invalid:focus-visible,
+.form-group textarea:required:invalid:focus-visible {
+    outline: 0.2rem solid red;
+    border-color: red;
+}
+.error-message {
+    color: red;
+    font-size: 1.4rem;
+    margin-top: 0.4rem;
+    display: block;
+}
+.success-message {
+    color: green;
+    font-size: 1.4rem;
+    margin-top: 0.4rem;
+    display: block;
+}
+
+.submit-button {
+    width: auto;
+    margin-top: 1.6rem;
+    font-family: var(--font-family-main);
+    padding: 2rem 3rem;
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .contact-section__form-wrapper .submit-button {
+        width: 100%;        /* растягиваем кнопку */
+        display: block;     /* чтобы ширина работала корректно */
+    }
+}

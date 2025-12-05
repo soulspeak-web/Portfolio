@@ -1,0 +1,117 @@
+/* ------------------------------------------------------- БЛОК О СЕБЕ ----------------------------------------------------- */
+.about-section {
+    background-color: var(--bg-even);
+    color: var(--color-text);
+}
+
+.about-section__container {
+    display: grid; /* Используем grid для выравнивания элементов */
+    grid-template-columns: 1.2fr 1fr; /* Две колонки: текст шире, фото уже */
+    gap: 6rem;
+    align-items: center;
+}
+
+.about-section__text {
+    max-width: 73.1rem;
+}
+
+.about-section__title {
+    font-size: 4.8rem;
+    font-weight: 700;
+    margin-bottom: 4.8rem;
+}
+
+.about-section__text p {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 2.4rem;
+}
+
+.about-section__text p strong {
+    font-weight: 500;
+}
+
+.about-section__image-wrapper {
+    position: relative; /* Для позиционирования фото */
+    width: 40.6rem;
+    height: 51rem;
+    justify-self: center; /* Центрирование блока фото в колонке */
+    display: flex;
+    justify-content: center; /* Горизонтальное центрирование фото */
+    align-items: center;
+}
+
+.about-section__photo {
+    width: 100%; /* Фото заполняет контейнер */
+    height: 100%;
+    object-fit: cover; /* Фото не искажается при обрезке */
+    border-radius: 2rem;
+}
+
+.about-section__hidden-text {
+    display: none;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.about-section__hidden-text.show {
+    display: block;
+    opacity: 1;
+    max-height: 1000px; /* достаточно большое значение для плавного раскрытия */
+    margin-top: 2rem;
+}
+
+.about-section__toggle-btn {
+    font-family: var(--font-family-main);
+    margin-top: 4.4rem;
+}
+
+/* ---------------------------- Брейкпоинт для больших планшетов и настольных компьютеров (до ~1200px) ----------------------- */
+@media (max-width: 1200px) {
+
+    .about-section__container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    .about-section__text {
+        order: 2;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .about-section__image-wrapper {
+        order: 1;
+        width: 35%;
+        height: auto;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .about-section__title, .skills-section__title, .portfolio-section__title, .contact-section__title {
+        font-size: 3.6rem;
+        margin-bottom: 3rem;
+    }
+
+    .about-section__container {
+        gap: 2rem;
+    }
+
+    .about-section__image-wrapper {
+        width: 50%;
+        transform: scale(0.9);
+    }
+
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .about-section__image-wrapper {
+        width: 95%;
+        transform: scale(0.85);
+        margin-bottom: -5rem;
+    }
+}

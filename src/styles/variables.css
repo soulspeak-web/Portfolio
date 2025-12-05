@@ -1,0 +1,66 @@
+/* ---------- ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ---------- */
+:root {
+    --color-primary: #f3accc;
+    --color-primary-light: #fff2f8;
+    --color-primary-dark: #F69BC4;
+    --color-dark: #212121;
+    --color-dark-gray: #333333;
+    --color-medium-gray: #535353;
+    --color-light-gray: #7b7b7b;
+    --color-bg-light: #f9fafb;
+    --color-white: #ffffff;
+    --color-white2: #ecebeb;
+    --color-white-transparent: #fffffff0;
+    --color-black: #000000;
+    --color-gray: #333333;
+    --font-family-main: 'Montserrat Alternates', sans-serif;
+
+    /* Общие параметры */
+    --color-text: var(--color-dark);
+    /* Нечетные области */
+    --bg-odd: var(--color-bg-light);
+    /* Четные области */
+    --bg-even: var(--color-white);
+
+    /* Кнопки */
+    /* Вторичная кнопка */
+    --btn-secondary: var(--color-dark);
+    --btn-secondary-hover-bg: var(--color-dark);
+    --btn-secondary-hover-color: var(--color-white);
+    --btn-secondary-active: var(--color-black);
+
+    /* Шапка */
+    --header-bg: rgba(255, 255, 255, 0.8);
+    --header-theme-toggle-bg: var(--color-primary-light);
+
+    /* Бургер-меню */
+    --burger-menu-toggle: var(--color-black);
+    --burger-menu-bg: var(--color-white-transparent);
+    --burger-menu-text: var(--color-black);
+
+    /* Главная */
+    --hero-bg: var(--color-bg-light);
+    --hero-perks-card-wrapper-before: var(--color-primary-light);
+    --hero-perks-card: var(--color-white);
+    --hero-icon-wrapper: var(--color-primary-light);
+
+    /* Портфолио */
+    --portfolio-filter-btn-bg: var(--color-bg-light);
+    --portfolio-filter-btn-text: var(--color-light-gray);
+    --portfolio-filter-btn-not-active-hover-bg: #e9eaeb;
+    --portfolio-filter-btn-active-bg: var(--color-white);
+    --portfolio-project-card-content-bg: var(--color-white);
+    --portfolio-project-card-content-span-text: var(--color-light-gray);
+    --portfolio-project-card-content-span-bg: var(--color-bg-light);
+
+    /* Контакты */
+    --contacts-list-icon-wrapper: var(--color-primary-light);
+    --contacts-form-wrapper: var(--color-white);
+    --contacts-form-group-color: var(--color-dark);
+    --contacts-form-group-bg: var(--color-white);
+
+    /* Футер */
+    --footer-bg: var(--color-dark-gray);
+    --footer-social-icons-a: var(--color-white);
+    --footer-social-icons-filter: invert(0);
+}

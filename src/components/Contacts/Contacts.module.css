@@ -1,0 +1,118 @@
+/* ------------------------------------------------------- БЛОК КОНТАКТЫ ----------------------------------------------------- */
+.contact-section {
+    background-color: var(--bg-odd);
+    color: var(--color-text);
+}
+
+.contact-section__container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две равные колонки */
+    gap: 12rem;
+    align-items: flex-start; /* Выравнивание элементов по верхнему краю */
+}
+
+.contact-section__info { /* Левая часть с контактной информацией */
+    max-width: 49.2rem;
+}
+
+.contact-section__title {
+    font-size: 4.8rem;
+    font-weight: 700;
+    margin-bottom: 3.2rem;
+}
+
+.contact-section__subtitle {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 5.2rem;
+}
+
+.contact-section__list { /* Список контактных элементов */
+    display: flex;
+    flex-direction: column; /* Вертикальное расположение */
+    gap: 3.6rem;
+}
+
+.contact-section__list li { /* Элемент списка */
+    display: flex; /* Размещаем иконку и текст в строку */
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.contact-section__list .icon-wrapper { /* Контейнер иконки */
+    width: 5.2rem;
+    height: 5.2rem;
+    background-color: var(--contacts-list-icon-wrapper);
+    border-radius: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Вертикальное выравнивание */
+    flex-shrink: 0; /* Запрещаем сжиматься */
+}
+
+.contact-section__list .text-wrapper { /* Контейнер для текста контакта */
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-section__list .label {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.contact-section__list a, .contact-section__list span:not(.label) { /* Ссылки и текст без метки */
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .contact-section__container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch; /* ключевой момент — растягивает дочерние элементы */
+        gap: 4rem;
+    }
+
+    .contact-section__form {
+        width: 100%;
+        max-width: none;
+    }
+
+    .contact-section__content {
+        width: 100%;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .contact-section__title {
+        font-size: 3.6rem;
+        margin-bottom: 3rem;
+    }
+
+    .contact-section__form-wrapper .btn {
+        width: 100%; /* растягиваем кнопку */
+        display: block; /* чтобы ширина работала корректно */
+    }
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .contact-section__info {
+        margin-bottom: 0;
+    }
+
+    .contact-section__title,
+    .contact-section__subtitle {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-section__list li {
+        flex-direction: column;
+        text-align: center;
+    }
+}

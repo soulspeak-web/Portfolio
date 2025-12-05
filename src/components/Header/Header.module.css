@@ -1,0 +1,159 @@
+/* ------------------------------------------------------- БЛОК ШАПКА ----------------------------------------------------- */
+.site-header {
+    padding-top: 3.2rem;
+    padding-bottom: 3.2rem;
+    position: sticky;
+    top: 0;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(1rem);
+    z-index: 100;
+}
+
+.site-header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header__logo img {
+    width: 20.7rem;
+}
+
+.site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 3.2rem;
+    position: relative;
+}
+
+.site-header__menu {
+    display: flex;
+    align-items: center;
+    gap: 3.2rem;
+    transition: max-height 0.3s ease;
+}
+
+.site-header__menu a {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--header-menu-a);
+    transition: color 0.3s ease;
+}
+
+.site-header__menu a:hover {
+    color: var(--color-primary);
+}
+
+.site-header__theme-toggle {
+    background-color: var(--header-theme-toggle-bg);
+    color: var(--header-theme-toggle-text);
+    border: none;
+    border-radius: 30%;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 101;
+}
+
+.site-header__theme-toggle:focus-visible {
+    outline: 0.2rem solid var(--color-primary);
+    outline-offset: 0.2rem;
+}
+
+.site-header__theme-toggle:hover {
+    background-color: var(--color-primary);
+}
+
+.site-header__theme-toggle:active {
+    background-color: var(--color-primary-dark);
+    transform: scale(0.95);
+}
+
+.site-header__burger {
+    display: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-dark);
+    transition: color 0.3s ease;
+    z-index: 101;
+}
+
+.site-header__burger:hover {
+    color: var(--color-primary);
+}
+
+.site-header__icon {
+    height: 3.25rem;
+    width: 3.25rem;
+    color: var(--burger-menu-toggle);
+    transition: color 0.3s ease;
+}
+
+.site-header__icon:hover {
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .site-header__burger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--header-bg);
+    }
+
+    .site-header__nav {
+        gap: 2.4rem;
+    }
+
+    .site-header__logo img {
+        width: 17rem;
+    }
+
+    .site-header__menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: var(--header-bg);
+        flex-direction: column;
+        align-items: center;
+        width: 30rem;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0;
+        opacity: 0;
+        visibility: hidden;
+        gap: 0;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(1rem);
+        border-radius: 0 0 1rem 1rem;
+        box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.1);
+    }
+
+    .site-header__menu.is-open {
+        max-height: 500px;
+        padding: 2rem 0;
+        opacity: 1;
+        visibility: visible;
+        background-color: var(--burger-menu-bg);
+        color: var(--burger-menu-text);
+    }
+
+    .site-header__menu li {
+        margin: 1rem 0;
+        text-align: center;
+        width: 100%;
+    }
+
+    .site-header__menu a {
+        display: block;
+        width: 100%;
+    }
+}

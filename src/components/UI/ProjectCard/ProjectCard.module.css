@@ -1,0 +1,128 @@
+article.project-card {
+    background-color: var(--portfolio-project-card-content-bg);
+    border-radius: 4rem;
+    box-shadow: 0rem 0.4rem 1rem 0rem rgba(0, 0, 0, 0.15);
+    overflow: hidden; /* Скрываем всё, что выходит за границы карточки */
+}
+
+.project-card__image {
+    height: 35rem;
+}
+
+.project-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Обрезка без искажений */
+}
+
+.project-card__content {
+    padding: 4rem; /* Внутренний отступ — 40px */
+}
+
+.project-card__content h3 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    min-height: 5.6rem;
+}
+
+.project-card__content p {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    min-height: 3.8rem;
+}
+
+.project-card__tags {
+    display: flex; /* Горизонтальный список тегов */
+    flex-wrap: wrap; /* Перенос тегов на следующую строку */
+    gap: 1.3rem;
+    margin-bottom: 2.4rem;
+}
+
+.project-card__tags span {
+    background-color: var(--portfolio-project-card-content-span-bg);
+    border-radius: 0.7rem; /* 7px */
+    padding: 0.8rem 0.6rem; /* 8px; 6px */
+    font-size: 1.8rem; /* 18px */
+    color: var(--portfolio-project-card-content-span-text);
+}
+
+.project-card__buttons {
+    display: flex; /* Горизонтальное расположение кнопок */
+    gap: 2.4rem;
+}
+
+.project-card__btn {
+    flex-grow: 1; /* Кнопки занимают одинаковую ширину */
+    gap: 1rem;
+}
+
+.btn-disabled {
+    pointer-events: none; /* чтобы кнопка не нажималась */
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.github-icon {
+    filter: var(--icon-filter);
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .project-card__content {
+        padding: 3.2rem;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+        border-radius: 1.6rem;
+    }
+
+    .project-card__image {
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .project-card__image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .project-card__content {
+        flex: 1;
+        text-align: left;
+    }
+
+    .project-card__content h3 {
+        min-height: auto;
+        margin-bottom: 2.4rem;
+    }
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .project-card__content h3 {
+        font-size: 2rem;
+        min-height: auto;
+        margin-bottom: 1.6rem;
+    }
+
+    .project-card__content p {
+        font-size: 1.4rem;
+        min-height: auto;
+    }
+
+    .project-card__tags span {
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,71 @@
+/* ------------------------------------------------------- БЛОК НАВЫКИ ----------------------------------------------------- */
+.skills-section {
+    background-color: var(--bg-odd);
+    color: var(--color-text);
+}
+
+.skills-section p {
+    color: var(--color-text);
+}
+
+.skills-section__header {
+    text-align: center; /* Центрируем заголовок и подзаголовок */
+    margin-bottom: 6rem;
+}
+
+.skills-section__title {
+    font-size: 4.8rem;
+    font-weight: 700;
+    margin-bottom: 3.2rem;
+}
+
+.skills-section__subtitle {
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--color-dark);
+}
+
+.skills-section__grid {
+    display: grid; /* Сетка для карточек навыков */
+    grid-template-columns: repeat(3, 1fr); /* Три равные колонки */
+    gap: 6rem;
+}
+
+/* ---------------------------- Брейкпоинт для больших планшетов и настольных компьютеров (до ~1200px) ----------------------- */
+@media (max-width: 1200px) {
+    .skills-section__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3.2rem;
+    }
+
+    .skills-section__grid > *:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------------------------------------------- Брейкпоинт для планшетов (до ~986px) --------------------------------------- */
+@media (max-width: 986px) {
+    .skills-section__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------- Брейкпоинт для небольших планшетов и широких мобильных (до ~792px) ------------------------ */
+@media (max-width: 856px) {
+    .skills-section__title {
+        font-size: 3.6rem;
+        margin-bottom: 3rem;
+    }
+}
+
+/* -------------------------------------- Брейкпоинт для мобильных телефонов (до ~480px) -------------------------------------- */
+@media (max-width: 492px) {
+    .skills-section__grid {
+        gap: 2.4rem;
+    }
+
+    .skill-card__title {
+        font-size: 2.4rem;
+    }
+}
